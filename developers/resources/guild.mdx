@@ -1152,6 +1152,63 @@ Removes a role from a [guild member](/developers/resources/guild#guild-member-ob
 This endpoint supports the `X-Audit-Log-Reason` header.
 </Info>
 
+## Bulk Modify Guild Member Roles
+<Route method="POST">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/bulk/role</Route>
+
+Adds or removes a role from multiple guild members. Requires the `MANAGE_GUILD` and `MANAGE_ROLES` permissions. Returns a 200 response.
+
+<Info>
+This endpoint supports the `X-Audit-Log-Reason` header.
+</Info>
+
+<ManualAnchor id="bulk-modify-guild-member-roles-json-params" />
+###### JSON Params
+
+| Field    | Type                | Description                           |
+|----------|---------------------|---------------------------------------|
+| role_ids | array of snowflakes | role ids to add or remove             |
+| user_ids | array of snowflakes | user ids whose roles will be modified |
+| action   | string              | `add` or `remove` the specified roles |
+
+<ManualAnchor id="bulk-modify-guild-member-roles-response" />
+###### Bulk Role Modification Response
+
+On success, this endpoint returns a 200 success response with the following body.
+
+| Field              | Type                | Description                                                                     |
+|--------------------|---------------------|---------------------------------------------------------------------------------|
+| applied_user_ids   | array of snowflakes | users whose roles were changed                                                  |
+| unchanged_user_ids | array of snowflakes | users whose roles were already in the given state                               |
+| failed             | array of objects    | each object has a `user_id` snowflake and `reason` string, such as `NOT_MEMBER` |
+
+## Bulk Modify Guild Member Timeouts
+<Route method="POST">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/bulk/timeout</Route>
+
+Sets or removes timeouts for multiple guild members. Requires the `MANAGE_GUILD` and `MODERATE_MEMBERS` permissions. Returns a 200 response.
+
+<Info>
+This endpoint supports the `X-Audit-Log-Reason` header.
+</Info>
+
+<ManualAnchor id="bulk-modify-guild-member-timeouts-json-params" />
+###### JSON Params
+
+| Field                        | Type                | Description                                                                                                                                                     |
+|------------------------------|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| user_ids                     | array of snowflakes | user ids whose timeouts will be modified                                                                                                                        |
+| communication_disabled_until | ?ISO8601 timestamp  | when the timeout expires (up to 28 days in the future); set to `null` to remove the timeout. Users with `ADMINISTRATOR` or the guild owner cannot be timed out. |
+
+<ManualAnchor id="bulk-modify-guild-member-timeouts-response" />
+###### Bulk Timeout Response
+
+On success, this endpoint returns a 200 success response with the following body.
+
+| Field              | Type                | Description                                                                     |
+|--------------------|---------------------|---------------------------------------------------------------------------------|
+| applied_user_ids   | array of snowflakes | users whose timeouts were updated                                               |
+| unchanged_user_ids | array of snowflakes | users whose timeouts were already in that state                                 |
+| failed             | array of objects    | each object has a `user_id` snowflake and `reason` string, such as `NOT_MEMBER` |
+
 ## Remove Guild Member
 <Route method="DELETE">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/members/[\{user.id\}](/developers/resources/user#user-object)</Route>
 
@@ -1160,6 +1217,33 @@ Remove a member from a guild. Requires `KICK_MEMBERS` permission. Returns a 204 
 <Info>
 This endpoint supports the `X-Audit-Log-Reason` header.
 </Info>
+
+## Bulk Kick Guild Members
+<Route method="POST">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/bulk/kick</Route>
+
+Kicks multiple members from a guild. Requires the `MANAGE_GUILD` and `KICK_MEMBERS` permissions. Returns a 200 response.
+
+<Info>
+This endpoint supports the `X-Audit-Log-Reason` header.
+</Info>
+
+<ManualAnchor id="bulk-kick-guild-members-json-params" />
+###### JSON Params
+
+| Field    | Type                | Description                     |
+|----------|---------------------|---------------------------------|
+| user_ids | array of snowflakes | user ids to kick from the guild |
+
+<ManualAnchor id="bulk-kick-guild-members-response" />
+###### Bulk Kick Response
+
+On success, this endpoint returns a 200 success response with the following body.
+
+| Field              | Type                | Description                                                                     |
+|--------------------|---------------------|---------------------------------------------------------------------------------|
+| applied_user_ids   | array of snowflakes | users who were kicked                                                           |
+| unchanged_user_ids | array of snowflakes | users who were not members of the guild                                         |
+| failed             | array of objects    | each object has a `user_id` snowflake and `reason` string, such as `NOT_MEMBER` |
 
 ## Get Guild Bans
 <Route method="GET">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/bans</Route>
@@ -1238,6 +1322,30 @@ On success, this endpoint returns a 200 success response with the following body
 <Info>
 If none of the users could be banned, an error response code `500000: Failed to ban users` is returned instead.
 </Info>
+
+<ManualAnchor id="bulk-ban-guild-members-v2">
+## Bulk Ban Guild Members (v2)
+<Route method="POST">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/bulk-ban/v2</Route>
+
+Bans multiple users from a guild and optionally deletes their previous messages. Requires both the `BAN_MEMBERS` and `MANAGE_GUILD` permissions. Returns a 204 No Content response on success.
+
+<Info>
+This endpoint supports the `X-Audit-Log-Reason` header.
+</Info>
+
+<ManualAnchor id="bulk-ban-guild-members-v2-json-params" />
+###### JSON Params
+
+| Field                   | Type                | Description                                                             | Default |
+|-------------------------|---------------------|-------------------------------------------------------------------------|---------|
+| user_ids                | array of snowflakes | user ids to ban                                                         |         |
+| delete_message_seconds? | integer             | number of seconds to delete messages for, between 0 and 604800 (7 days) | 0       |
+
+<ManualAnchor id="bulk-ban-guild-members-v2-response" />
+###### Bulk Ban v2 Response
+
+On success, this endpoint returns a 204 No Content response with no body.
+
 
 ## Get Guild Roles
 <Route method="GET">/guilds/[\{guild.id\}](/developers/resources/guild#guild-object)/roles</Route>

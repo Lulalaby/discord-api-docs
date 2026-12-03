@@ -6,6 +6,22 @@ rss: true
 
 import {Route} from '/snippets/route.jsx'
 
+<Update label="Date TBD" tags={["HTTP API"]} rss={{
+  title: "Bulk Guild Moderation Endpoints",
+  description: "New endpoints to manage roles, timeouts, kicks, and bans for multiple guild members."
+}}>
+
+  ## Bulk Guild Moderation Endpoints
+
+  We've added four endpoints for managing roles and moderation actions for multiple guild members.
+
+  #### Developer Resources
+  - [Bulk Modify Guild Member Roles](/developers/resources/guild#bulk-modify-guild-member-roles): Add or remove roles for multiple members.
+  - [Bulk Modify Guild Member Timeouts](/developers/resources/guild#bulk-modify-guild-member-timeouts): Set or remove timeouts for multiple members. Set `communication_disabled_until` to `null` to remove a timeout.
+  - [Bulk Kick Guild Members](/developers/resources/guild#bulk-kick-guild-members): Kick multiple members from a guild.
+  - [Bulk Ban Guild Members (v2)](/developers/resources/guild#bulk-ban-guild-members-v2): Ban multiple users and optionally delete their previous messages.
+</Update>
+
 <Update label="November 30, 2026" tags={["HTTP API", "Gateway"]} rss={{
     title: "Message Actor Field for Bot Join Messages",
     description: "Bot join messages now have an actor field containing the user who added the bot."
